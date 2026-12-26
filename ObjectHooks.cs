@@ -168,9 +168,9 @@ public partial class Plugin
     private void BlizzardGraphics_AddToContainer(On.MoreSlugcats.BlizzardGraphics.orig_AddToContainer orig, MoreSlugcats.BlizzardGraphics self, RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, FContainer newContatiner)
     {
         //orig(self, sLeaser, rCam, newContatiner);
-        foreach (var sprite in sLeaser.sprites)
+        for (int i = sLeaser.sprites.Length-1; i >= 0; i--)
         {
-            rCam.ReturnFContainer(AFTERPARALLAXCONTAINER).AddChildAtIndex(sprite, 0);
+            rCam.ReturnFContainer(AFTERPARALLAXCONTAINER).AddChildAtIndex(sLeaser.sprites[i], 0);
         }
     }
 
