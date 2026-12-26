@@ -240,7 +240,7 @@ public static bool ParallaxShouldBeInactive(CameraData data)
             if (screenCam == Options.ScreenCameraType.SBCamera)
             {
                 pos = ModCompat.SBCameraScrollMod.GetSBPlayerPos(self);
-                if (pos == new Vector2(-1, -1))
+                if (pos.x < 0 && pos.y < 0)
                 {
                     //SBCamera currently isn't working, so fall back to the default camera type instead
                     screenCam = Options.DefaultScreenCamera;

@@ -201,7 +201,7 @@ public static class SBCameraScrollMod
     #region Helpers
     public static Vector2 GetSBPlayerPos(RoomCamera cam)
     {
-        if (!cam.Is_Camera_Scroll_Enabled())
+        if (cam.room is not Room room || cam.IsRoomBlacklisted(room.abstractRoom))
             return new Vector2(-1, -1);
 
         var fields = cam.GetFields();
