@@ -20,7 +20,7 @@ namespace TrueParallax;
 [BepInDependency("com.henpemaz.splitscreencoop", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("pjb3005.sharpener", BepInDependency.DependencyFlags.SoftDependency)]
 
-[BepInPlugin("LazyCowboy.TrueParallax", "True Parallax", "0.0.3")]
+[BepInPlugin("LazyCowboy.TrueParallax", "True Parallax", "0.0.4")]
 public partial class Plugin : SimplerPlugin
 {
 

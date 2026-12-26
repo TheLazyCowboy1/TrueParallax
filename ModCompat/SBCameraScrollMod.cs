@@ -61,6 +61,7 @@ public static class SBCameraScrollMod
         string roomName = room.abstractRoom.name;
         if (roomName != LastRoomName) //only calculate this if it has changed
         {
+            LastRoomName = roomName;
             //calculate camera movement box
             var roomFields = room.abstractRoom.GetFields();
 
@@ -200,6 +201,9 @@ public static class SBCameraScrollMod
     #region Helpers
     public static Vector2 GetSBPlayerPos(RoomCamera cam)
     {
+        if (!cam.Is_Camera_Scroll_Enabled())
+            return new Vector2(-1, -1);
+
         var fields = cam.GetFields();
         return PlayerPosToScreenPos(cam, fields.on_screen_position);
     }
