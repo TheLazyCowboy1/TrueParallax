@@ -201,8 +201,12 @@ public static class SBCameraScrollMod
     #region Helpers
     public static Vector2 GetSBPlayerPos(RoomCamera cam)
     {
-        if (cam.room is not Room room || cam.IsRoomBlacklisted(room.abstractRoom))
+        if (cam.room is not Room room || cam.IsRoomBlacklisted(room.abstractRoom)
+            || !cam.Is_Camera_Scroll_Enabled()
+            || cam.followAbstractCreature is not AbstractCreature crit || crit.Room != room.abstractRoom || crit.realizedCreature == null)
+        {
             return new Vector2(-1, -1);
+        }
 
         var fields = cam.GetFields();
         return PlayerPosToScreenPos(cam, fields.on_screen_position);
