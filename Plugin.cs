@@ -20,7 +20,7 @@ namespace TrueParallax;
 [BepInDependency("com.henpemaz.splitscreencoop", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("pjb3005.sharpener", BepInDependency.DependencyFlags.SoftDependency)]
 
-[BepInPlugin("LazyCowboy.TrueParallax", "True Parallax", "0.0.4")]
+[BepInPlugin("LazyCowboy.TrueParallax", "True Parallax", "0.0.5")]
 public partial class Plugin : SimplerPlugin
 {
 
@@ -185,6 +185,7 @@ public partial class Plugin : SimplerPlugin
         On.GateKarmaGlyph.InitiateSprites += GateKarmaGlyph_InitiateSprites;
         On.Watcher.WeaverThread.InitiateSprites += WeaverThread_InitiateSprites;
         On.PlayerGraphics.AddToContainer += PlayerGraphics_AddToContainer;
+        On.MoreSlugcats.BlizzardGraphics.AddToContainer += BlizzardGraphics_AddToContainer;
 
         //BackgroundHooks.cs
         On.BackgroundScene.DrawPos += BackgroundScene_DrawPos;
@@ -233,6 +234,7 @@ public partial class Plugin : SimplerPlugin
         On.GateKarmaGlyph.InitiateSprites -= GateKarmaGlyph_InitiateSprites;
         On.Watcher.WeaverThread.InitiateSprites -= WeaverThread_InitiateSprites;
         On.PlayerGraphics.AddToContainer -= PlayerGraphics_AddToContainer;
+        On.MoreSlugcats.BlizzardGraphics.AddToContainer -= BlizzardGraphics_AddToContainer;
 
         On.BackgroundScene.DrawPos -= BackgroundScene_DrawPos;
         On.Watcher.OuterRimView.DrawPos -= OuterRimView_DrawPos;

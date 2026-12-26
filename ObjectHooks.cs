@@ -163,4 +163,15 @@ public partial class Plugin
         catch (Exception ex) { Error(ex); }
     }
 
+
+    //Falling snow should not be affected by parallax
+    private void BlizzardGraphics_AddToContainer(On.MoreSlugcats.BlizzardGraphics.orig_AddToContainer orig, MoreSlugcats.BlizzardGraphics self, RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, FContainer newContatiner)
+    {
+        //orig(self, sLeaser, rCam, newContatiner);
+        foreach (var sprite in sLeaser.sprites)
+        {
+            rCam.ReturnFContainer(AFTERPARALLAXCONTAINER).AddChildAtIndex(sprite, 0);
+        }
+    }
+
 }
