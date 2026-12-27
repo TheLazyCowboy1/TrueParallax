@@ -38,6 +38,21 @@ public static class RegionKitMod
 
         try
         {
+            if (!cam.TryGetData(out CameraData data) || cam.room is not Room room || data.SpriteMaterial is not Material mat)
+                return;
+
+            //set shader keywords
+            if (ColoredSnowWeakRoomData.GetData(room).snowObject?.visibleSnow > 0)
+                mat.EnableKeyword("LZC_REGIONKIT_COLOREDSNOW");
+            else
+                mat.DisableKeyword("LZC_REGIONKIT_COLOREDSNOW");
+
+        }
+        catch (Exception ex) { Plugin.Error(ex); }
+
+        /*
+        try
+        {
             if (!cam.TryGetData(out CameraData data) || cam.room is not Room room)
                 return;
 
@@ -73,5 +88,6 @@ public static class RegionKitMod
 
         }
         catch (Exception ex) { Plugin.Error(ex); }
+        */
     }
 }

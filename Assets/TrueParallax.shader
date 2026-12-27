@@ -59,6 +59,7 @@ CGPROGRAM
 #pragma fragment frag
 
 #pragma multi_compile _ SNOW_ON
+#pragma multi_compile_local _ LZC_REGIONKIT_COLOREDSNOW
 #pragma multi_compile_local _ LZC_PROCESSLAYER2
 #pragma multi_compile_local _ LZC_LIMITPROJECTION
 #if LZC_LIMITPROJECTION || LZC_PROCESSLAYER2
@@ -84,6 +85,9 @@ Texture2D<float4> _SlopedTerrainMask;
 #if SNOW_ON
 Texture2D<float4> _SnowTex;
 #endif
+#if LZC_REGIONKIT_COLOREDSNOW
+Texture2D<float4> _RKColoredSnowTex;
+#endif
 
 #if LZC_PROCESSLAYER2
 //sampler2D _LZC_Layer2Tex;
@@ -100,8 +104,8 @@ RWTexture2D<float> _LZC_LevelTex : register(u1);
 uniform float4 _spriteRect;
 uniform float2 _screenSize;
 uniform float _rimFix;
-float4 subtractFloat2(float4 a, float2 b) { return float4(a.xy - b, a.zw - b); }
-static float4 fixedSpriteRect = subtractFloat2(_spriteRect, _rimFix * (_spriteRect.zw - _spriteRect.xy) / _screenSize);
+float4 addFloat2(float4 a, float2 b) { return float4(a.xy + b, a.zw + b); }
+static float4 fixedSpriteRect = addFloat2(_spriteRect, 0.5f * _rimFix * (_spriteRect.zw - _spriteRect.xy) * _LevelTex_TexelSize);
 
 uniform float LZC_Layer30Depth;
 
@@ -145,7 +149,12 @@ inline uint terrainDep(int2 sPos) {
 inline float addSnowR(float r, int2 lPos) {
 #if SNOW_ON
 	float4 snow = _SnowTex.Load(int3(lPos, 0));
-    r = lerp(r, snow.x, snow.y);
+    r = lerp(r, snow.x, snow.y); //for normal snow
+#endif
+#if LZC_REGIONKIT_COLOREDSNOW
+	float4 colorSnow = _RKColoredSnowTex.Load(int3(lPos, 0));
+	if (colorSnow.y * 40 >= 9.0) //what a mess
+		r = snow.x;
 #endif
 	return r;
 }
@@ -451,8 +460,8 @@ RWTexture2D<float> _LZC_LevelTex : register(u1);
 uniform float2 _screenSize;
 uniform float4 _spriteRect;
 uniform float _rimFix;
-float4 subtractFloat2(float4 a, float2 b) { return float4(a.xy - b, a.zw - b); }
-static float4 fixedSpriteRect = subtractFloat2(_spriteRect, _rimFix * (_spriteRect.zw - _spriteRect.xy) / _screenSize);
+float4 addFloat2(float4 a, float2 b) { return float4(a.xy + b, a.zw + b); }
+static float4 fixedSpriteRect = addFloat2(_spriteRect, 0.5f * _rimFix * (_spriteRect.zw - _spriteRect.xy) * _LevelTex_TexelSize);
 
 uniform float2 LZC_CamPos;
 uniform float2 LZC_UVOffset;
