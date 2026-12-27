@@ -32,9 +32,9 @@ public static class RegionKitMod
         UpdateSnowLightHook?.Undo();
     }
 
-    public static void ColoredSnowRoomCamera_UpdateSnowLight(Action<ColoredSnowRoomCamera, RoomCamera> orig, ColoredSnowRoomCamera self, RoomCamera cam)
+    public static void ColoredSnowRoomCamera_UpdateSnowLight(Action<RoomCamera> orig, RoomCamera cam)
     {
-        orig(self, cam);
+        orig(cam);
 
         try
         {
@@ -52,6 +52,7 @@ public static class RegionKitMod
                     data.ReplacedSnowTexture = Shader.GetGlobalTexture(RainWorld.ShadPropSnowTex);
                 Shader.SetGlobalTexture(RainWorld.ShadPropSnowTex, ColoredSnowRoomCamera.GetData(cam).coloredSnowTexture);
 
+                Plugin.Log("Replaced normalSnow tex with colorSnow tex", 2);
                 return; //we're done; don't reset the snow tex
             }
 
@@ -61,6 +62,7 @@ public static class RegionKitMod
             {
                 Shader.SetGlobalTexture(RainWorld.ShadPropSnowTex, data.ReplacedSnowTexture);
                 data.ReplacedSnowTexture = null;
+                Plugin.Log("Reinstated normalSnow tex (no longer replaced by colorSnow tex)", 2);
             }
 
             //Both types of snow????
