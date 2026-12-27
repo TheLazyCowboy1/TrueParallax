@@ -39,7 +39,10 @@ public static class RegionKitMod
         try
         {
             if (!cam.TryGetData(out CameraData data) || cam.room is not Room room || data.SpriteMaterial is not Material mat)
+            {
+                Plugin.Log("WARNING: Parallax material is not set up yet.", 2);
                 return;
+            }
 
             //set shader keywords
             if (ColoredSnowWeakRoomData.GetData(room).snowObject?.visibleSnow > 0)

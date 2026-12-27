@@ -154,7 +154,7 @@ inline float addSnowR(float r, int2 lPos) {
 #if LZC_REGIONKIT_COLOREDSNOW
 	float4 colorSnow = _RKColoredSnowTex.Load(int3(lPos, 0));
 	if (colorSnow.y * 40 >= 9.0) //what a mess
-		r = snow.x;
+		r = colorSnow.x;
 #endif
 	return r;
 }
