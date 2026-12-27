@@ -24,9 +24,15 @@ public static class SBCameraScrollMod
 
     public static void ApplyHooks()
     {
-        PositionHook = new((Delegate)RoomCameraMod.UpdateOnScreenPosition, Hook_UpdateOnScreenPosition);
-        PositionCamUpdateHook = new(typeof(PositionTypeCamera).GetMethod(nameof(PositionTypeCamera.Update)), Hook_PositionCameraUpdate);
-        CheckBordersHook = new(typeof(RoomCameraMod).GetMethod(nameof(RoomCameraMod.CheckBorders)), IL_CheckBorders);
+        try
+        {
+            PositionHook = new((Delegate)RoomCameraMod.UpdateOnScreenPosition, Hook_UpdateOnScreenPosition);
+            PositionCamUpdateHook = new(typeof(PositionTypeCamera).GetMethod(nameof(PositionTypeCamera.Update)), Hook_PositionCameraUpdate);
+            CheckBordersHook = new(typeof(RoomCameraMod).GetMethod(nameof(RoomCameraMod.CheckBorders)), IL_CheckBorders);
+
+            Plugin.Log("Applied SBCameraScroll hooks");
+        }
+        catch (Exception ex) { Plugin.Error(ex); }
     }
     public static void RemoveHooks()
     {

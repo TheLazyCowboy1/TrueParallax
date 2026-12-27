@@ -38,6 +38,7 @@ public partial class Plugin : SimplerPlugin
     public static bool SBCameraScrollEnabled = false;
     public static bool SplitScreenEnabled = false;
     public static bool SharpenerEnabled = false;
+    public static bool RegionKitEnabled = false;
 
     /// <summary>
     /// Index of a shader variable (e.g: LZC_CamPos), used for presumably more efficient access to it
@@ -55,6 +56,7 @@ public partial class Plugin : SimplerPlugin
         SBCameraScrollEnabled = ModManager.ActiveMods.Any(m => m.id == "SBCameraScroll");
         SplitScreenEnabled = ModManager.ActiveMods.Any(m => m.id == "henpemaz_splitscreencoop");
         SharpenerEnabled = ModManager.ActiveMods.Any(m => m.id == "pjb3005.sharpener");
+        RegionKitEnabled = ModManager.ActiveMods.Any(m => m.id == "regionkit");
 
         LoadAssets();
 
@@ -210,6 +212,9 @@ public partial class Plugin : SimplerPlugin
         if (SBCameraScrollEnabled)
             SBCameraScrollMod.ApplyHooks();
 
+        if (RegionKitEnabled)
+            RegionKitMod.ApplyHooks();
+
     }
 
     public override void RemoveHooks()
@@ -256,6 +261,8 @@ public partial class Plugin : SimplerPlugin
 
         if (SBCameraScrollEnabled)
             SBCameraScrollMod.RemoveHooks();
+        if (RegionKitEnabled)
+            RegionKitMod.RemoveHooks();
     }
 
     #endregion
