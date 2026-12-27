@@ -202,6 +202,10 @@ public partial class Plugin : SimplerPlugin
         On.RoofTopView.Rubble.DrawSprites += Rubble_DrawSprites;
         On.BackgroundScene.Simple2DBackgroundIllustration.DrawSprites += Simple2DBackgroundIllustration_DrawSprites;
 
+        //Snow
+        On.RoomCamera.ChangeRoom += RoomCamera_ChangeRoom;
+        On.RoomCamera.UpdateSnowLight += RoomCamera_UpdateSnowLight;
+
         //Miscellaneous
         On.RoomCamera.ApplyPositionChange += RoomCamera_ApplyPositionChange;
 
@@ -252,6 +256,9 @@ public partial class Plugin : SimplerPlugin
         //On.RoofTopView.DustWave.DrawSprites -= DustWave_DrawSprites;
         On.RoofTopView.Rubble.DrawSprites -= Rubble_DrawSprites;
         On.BackgroundScene.Simple2DBackgroundIllustration.DrawSprites -= Simple2DBackgroundIllustration_DrawSprites;
+
+        On.RoomCamera.ChangeRoom -= RoomCamera_ChangeRoom;
+        On.RoomCamera.UpdateSnowLight -= RoomCamera_UpdateSnowLight;
 
         On.RoomCamera.ApplyPositionChange -= RoomCamera_ApplyPositionChange;
 

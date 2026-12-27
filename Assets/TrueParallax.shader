@@ -58,7 +58,7 @@ CGPROGRAM
 #pragma vertex vert
 #pragma fragment frag
 
-#pragma multi_compile _ SNOW_ON
+#pragma multi_compile_local _ LZC_SNOW_ON
 #pragma multi_compile_local _ LZC_REGIONKIT_COLOREDSNOW
 #pragma multi_compile_local _ LZC_PROCESSLAYER2
 #pragma multi_compile_local _ LZC_LIMITPROJECTION
@@ -82,7 +82,7 @@ uniform float2 _LevelTex_TexelSize;
 Texture2D<float4> _PreLevelColorGrab;
 Texture2D<float4> _SlopedTerrainMask;
 
-#if SNOW_ON
+#if LZC_SNOW_ON
 Texture2D<float4> _SnowTex;
 #endif
 #if LZC_REGIONKIT_COLOREDSNOW
@@ -147,7 +147,7 @@ inline uint terrainDep(int2 sPos) {
 }
 
 inline float addSnowR(float r, int2 lPos) {
-#if SNOW_ON
+#if LZC_SNOW_ON
 	float4 snow = _SnowTex.Load(int3(lPos, 0));
     r = lerp(r, snow.x, snow.y); //for normal snow
 #endif

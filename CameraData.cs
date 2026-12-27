@@ -51,9 +51,6 @@ public partial class CameraData
     public FSprite secondFullScreenEffect = null;
     public RoomSettings.RoomEffect alteredLightAndSkyBloom = null;
 
-    //RegionKit
-    public Texture ReplacedSnowTexture = null;
-
     public FSprite sprite;
     public bool Inactive => sprite == null || sprite.container == null || sprite.container.GetChildIndex(sprite) < 0;
     public bool needSetConstants;
