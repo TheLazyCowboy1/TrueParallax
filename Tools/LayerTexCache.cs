@@ -79,6 +79,9 @@ public class LayerTexCache
             int width = levelTex.width, height = levelTex.height;
             RenderTexture tex = array[idx].Value ?? CreateRenderTex(width, height); //create a new texture if one doesn't exist
             ChangeRenderTexSize(ref tex, width, height);
+
+            //set snow keywords; annoying
+            Plugin.SetSnowKeywords(mat, cam.GetRoom());
             
             if (Options.LogLevel >= 3)
             {

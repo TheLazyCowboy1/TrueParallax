@@ -42,7 +42,8 @@ CGPROGRAM
 #pragma fragment frag
 
 			#pragma multi_compile_local _ LZC_SIMPLERLAYERS
-			#pragma multi_compile _ SNOW_ON
+			#pragma multi_compile_local _ LZC_SNOW_ON
+			#pragma multi_compile_local _ LZC_REGIONKIT_COLOREDSNOW
 
 #include "UnityCG.cginc"
 
@@ -54,8 +55,11 @@ uniform float LZC_ProjectionMod;
 uniform float LZC_MinObjectDepth;
 uniform float LZC_MaxDepDiff;
 
-#if SNOW_ON
+#if LZC_SNOW_ON
 Texture2D<float4> _SnowTex;
+#endif
+#if LZC_REGIONKIT_COLOREDSNOW
+Texture2D<float4> _RKColoredSnowTex;
 #endif
 
 struct v2f {
@@ -83,9 +87,14 @@ v2f vert (appdata_full v)
 #endif
 inline int depthOfTexel(int2 pos) {
 	float r = _MainTex.Load(int3(pos, 0)).r;
-#if SNOW_ON
+#if LZC_SNOW_ON
 	float4 snow = _SnowTex.Load(int3(pos, 0));
     r = lerp(r, snow.x, snow.y);
+#endif
+#if LZC_REGIONKIT_COLOREDSNOW
+	float4 colorSnow = _RKColoredSnowTex.Load(int3(pos, 0));
+	if (colorSnow.y * 40 >= 9.0) //what a mess
+		r = colorSnow.x;
 #endif
 	return (r < 0.997f) ? ((uint(r*255.99f) - 1) % 30) : 30;
 }
