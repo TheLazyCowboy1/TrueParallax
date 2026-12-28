@@ -46,9 +46,15 @@ public static class RegionKitMod
 
             //set shader keywords
             if (ColoredSnowWeakRoomData.GetData(room)?.snowObject?.visibleSnow > 0)
+            {
                 mat.EnableKeyword("LZC_REGIONKIT_COLOREDSNOW");
+                Plugin.Log("Enabled keyword LZC_REGIONKIT_COLOREDSNOW", 2);
+            }
             else
+            {
                 mat.DisableKeyword("LZC_REGIONKIT_COLOREDSNOW");
+                Plugin.Log("Disabled keyword LZC_REGIONKIT_COLOREDSNOW", 2);
+            }
 
         }
         catch (Exception ex) { Plugin.Error(ex); }
@@ -58,6 +64,15 @@ public static class RegionKitMod
     public static void ChangeRoom(Room room, Material mat)
     {
         if (ColoredSnowWeakRoomData.GetData(room)?.snowObject == null)
+        {
             mat.DisableKeyword("LZC_REGIONKIT_COLOREDSNOW");
+            Plugin.Log("Disabled keyword LZC_REGIONKIT_COLOREDSNOW", 2);
+        }
+    }
+
+
+    public static bool RoomHasColoredSnow(Room room)
+    {
+        return ColoredSnowWeakRoomData.GetData(room)?.snowObject?.visibleSnow > 0;
     }
 }

@@ -1,5 +1,6 @@
 ﻿
 using System;
+using TrueParallax.ModCompat;
 using UnityEngine;
 
 namespace TrueParallax;
@@ -48,5 +49,19 @@ public partial class Plugin
                 mat.DisableKeyword("LZC_SNOW_ON");
         }
         catch (Exception ex) { Error(ex); }
+    }
+
+
+    public static void SetSnowKeywords(Material mat, Room room)
+    {
+        if (room.snowObject?.visibleSnow > 0)
+            mat.EnableKeyword("LZC_SNOW_ON");
+        else
+            mat.DisableKeyword("LZC_SNOW_ON");
+
+        if (RegionKitEnabled && RegionKitMod.RoomHasColoredSnow(room))
+            mat.EnableKeyword("LZC_REGIONKIT_COLOREDSNOW");
+        else
+            mat.DisableKeyword("LZC_REGIONKIT_COLOREDSNOW");
     }
 }
