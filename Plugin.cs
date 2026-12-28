@@ -19,8 +19,9 @@ namespace TrueParallax;
 [BepInDependency("SBCameraScroll", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("com.henpemaz.splitscreencoop", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("pjb3005.sharpener", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("rwmodding.coreorg.rk", BepInDependency.DependencyFlags.SoftDependency)]
 
-[BepInPlugin("LazyCowboy.TrueParallax", "True Parallax", "0.0.2")]
+[BepInPlugin("LazyCowboy.TrueParallax", "True Parallax", "0.0.5")]
 public partial class Plugin : SimplerPlugin
 {
 
@@ -38,6 +39,7 @@ public partial class Plugin : SimplerPlugin
     public static bool SBCameraScrollEnabled = false;
     public static bool SplitScreenEnabled = false;
     public static bool SharpenerEnabled = false;
+    public static bool RegionKitEnabled = false;
 
     /// <summary>
     /// Index of a shader variable (e.g: LZC_CamPos), used for presumably more efficient access to it
@@ -55,6 +57,7 @@ public partial class Plugin : SimplerPlugin
         SBCameraScrollEnabled = ModManager.ActiveMods.Any(m => m.id == "SBCameraScroll");
         SplitScreenEnabled = ModManager.ActiveMods.Any(m => m.id == "henpemaz_splitscreencoop");
         SharpenerEnabled = ModManager.ActiveMods.Any(m => m.id == "pjb3005.sharpener");
+        RegionKitEnabled = ModManager.ActiveMods.Any(m => m.id == "regionkit");
 
         LoadAssets();
 
@@ -71,6 +74,7 @@ public partial class Plugin : SimplerPlugin
         RemoveLevelHeatAndMelt();
     }
 
+    public static bool AssetsLoaded = false;
     public static FShader TrueParallaxFShader;
     public static Material ThicknessMapMaterial;
     public static FShader ForegroundCreatureFShader;
@@ -101,7 +105,17 @@ public partial class Plugin : SimplerPlugin
     {
         try
         {
+            if (AssetsLoaded) //don't load assets twice
+            {
+                Error("Plugin is attempting to load assets a second time?! This can cause crashes, so I'm skipping re-loading the assets.");
+                return;
+            }
+
             AssetBundle assetBundle = AssetBundle.LoadFromFile(AssetManager.ResolveFilePath("AssetBundles\\ParallaxEffect.assets"));
+
+            if (assetBundle == null)
+                return;
+            AssetsLoaded = true;
 
             //load true parallax shader
             TrueParallaxFShader = FShader.CreateShader("LZC_TrueParallax", LoadShader(assetBundle, "TrueParallax"));
@@ -174,6 +188,7 @@ public partial class Plugin : SimplerPlugin
         On.GateKarmaGlyph.InitiateSprites += GateKarmaGlyph_InitiateSprites;
         On.Watcher.WeaverThread.InitiateSprites += WeaverThread_InitiateSprites;
         On.PlayerGraphics.AddToContainer += PlayerGraphics_AddToContainer;
+        On.MoreSlugcats.BlizzardGraphics.AddToContainer += BlizzardGraphics_AddToContainer;
 
         //BackgroundHooks.cs
         On.BackgroundScene.DrawPos += BackgroundScene_DrawPos;
@@ -188,6 +203,10 @@ public partial class Plugin : SimplerPlugin
         On.RoofTopView.Rubble.DrawSprites += Rubble_DrawSprites;
         On.BackgroundScene.Simple2DBackgroundIllustration.DrawSprites += Simple2DBackgroundIllustration_DrawSprites;
 
+        //Snow
+        On.RoomCamera.ChangeRoom += RoomCamera_ChangeRoom;
+        On.RoomCamera.UpdateSnowLight += RoomCamera_UpdateSnowLight;
+
         //Miscellaneous
         On.RoomCamera.ApplyPositionChange += RoomCamera_ApplyPositionChange;
 
@@ -197,6 +216,9 @@ public partial class Plugin : SimplerPlugin
 
         if (SBCameraScrollEnabled)
             SBCameraScrollMod.ApplyHooks();
+
+        if (RegionKitEnabled)
+            RegionKitMod.ApplyHooks();
 
     }
 
@@ -222,6 +244,7 @@ public partial class Plugin : SimplerPlugin
         On.GateKarmaGlyph.InitiateSprites -= GateKarmaGlyph_InitiateSprites;
         On.Watcher.WeaverThread.InitiateSprites -= WeaverThread_InitiateSprites;
         On.PlayerGraphics.AddToContainer -= PlayerGraphics_AddToContainer;
+        On.MoreSlugcats.BlizzardGraphics.AddToContainer -= BlizzardGraphics_AddToContainer;
 
         On.BackgroundScene.DrawPos -= BackgroundScene_DrawPos;
         On.Watcher.OuterRimView.DrawPos -= OuterRimView_DrawPos;
@@ -235,6 +258,9 @@ public partial class Plugin : SimplerPlugin
         On.RoofTopView.Rubble.DrawSprites -= Rubble_DrawSprites;
         On.BackgroundScene.Simple2DBackgroundIllustration.DrawSprites -= Simple2DBackgroundIllustration_DrawSprites;
 
+        On.RoomCamera.ChangeRoom -= RoomCamera_ChangeRoom;
+        On.RoomCamera.UpdateSnowLight -= RoomCamera_UpdateSnowLight;
+
         On.RoomCamera.ApplyPositionChange -= RoomCamera_ApplyPositionChange;
 
         On.RoomCamera.ClearAllSprites -= RoomCamera_ClearAllSprites;
@@ -243,6 +269,8 @@ public partial class Plugin : SimplerPlugin
 
         if (SBCameraScrollEnabled)
             SBCameraScrollMod.RemoveHooks();
+        if (RegionKitEnabled)
+            RegionKitMod.RemoveHooks();
     }
 
     #endregion

@@ -235,12 +235,20 @@ public static bool ParallaxShouldBeInactive(CameraData data)
             Vector2 pos = new(0.5f, 0.5f);
             bool alwaysMove = false;
 
-            bool sbCameraMode = Options.CurrentScreenCamera == Options.ScreenCameraType.SBCamera;// && Plugin.SBCameraScrollEnabled;
-            if (sbCameraMode)
+
+            Options.ScreenCameraType screenCam = Options.CurrentScreenCamera;
+            if (screenCam == Options.ScreenCameraType.SBCamera)
             {
                 pos = ModCompat.SBCameraScrollMod.GetSBPlayerPos(self);
+                if (pos.x < 0 && pos.y < 0)
+                {
+                    //SBCamera currently isn't working, so fall back to the default camera type instead
+                    screenCam = Options.DefaultScreenCamera;
+                    pos = new(0.5f, 0.5f);
+                }
             }
-            else if (Options.CurrentScreenCamera == Options.ScreenCameraType.RoomCamPos)
+
+            if (screenCam == Options.ScreenCameraType.RoomCamPos)
             {
                 alwaysMove = true;
 
@@ -283,7 +291,7 @@ public static bool ParallaxShouldBeInactive(CameraData data)
                     }
                 }
             }
-            else if (Options.CurrentScreenCamera == Options.ScreenCameraType.Default) //calculate player on-screen position
+            else if (screenCam == Options.ScreenCameraType.Default) //calculate player on-screen position
             {
                 Vector2? critPos = GetCritPos(self, data, true, moveSpeed);
                 if (critPos != null)
@@ -347,7 +355,7 @@ public static bool ParallaxShouldBeInactive(CameraData data)
                 return;
             }
 
-            if (sbCameraMode)
+            if (screenCam == Options.ScreenCameraType.SBCamera)
             {
                 if (ModCompat.SBCameraScrollMod.UpdateSBCameraPos(self, out Vector2 newPos, data.CamPos))
                 {

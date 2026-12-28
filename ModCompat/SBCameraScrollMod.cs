@@ -24,9 +24,15 @@ public static class SBCameraScrollMod
 
     public static void ApplyHooks()
     {
-        PositionHook = new((Delegate)RoomCameraMod.UpdateOnScreenPosition, Hook_UpdateOnScreenPosition);
-        PositionCamUpdateHook = new(typeof(PositionTypeCamera).GetMethod(nameof(PositionTypeCamera.Update)), Hook_PositionCameraUpdate);
-        CheckBordersHook = new(typeof(RoomCameraMod).GetMethod(nameof(RoomCameraMod.CheckBorders)), IL_CheckBorders);
+        try
+        {
+            PositionHook = new((Delegate)RoomCameraMod.UpdateOnScreenPosition, Hook_UpdateOnScreenPosition);
+            PositionCamUpdateHook = new(typeof(PositionTypeCamera).GetMethod(nameof(PositionTypeCamera.Update)), Hook_PositionCameraUpdate);
+            CheckBordersHook = new(typeof(RoomCameraMod).GetMethod(nameof(RoomCameraMod.CheckBorders)), IL_CheckBorders);
+
+            Plugin.Log("Applied SBCameraScroll hooks");
+        }
+        catch (Exception ex) { Plugin.Error(ex); }
     }
     public static void RemoveHooks()
     {
@@ -61,6 +67,7 @@ public static class SBCameraScrollMod
         string roomName = room.abstractRoom.name;
         if (roomName != LastRoomName) //only calculate this if it has changed
         {
+            LastRoomName = roomName;
             //calculate camera movement box
             var roomFields = room.abstractRoom.GetFields();
 
@@ -200,6 +207,13 @@ public static class SBCameraScrollMod
     #region Helpers
     public static Vector2 GetSBPlayerPos(RoomCamera cam)
     {
+        if (cam.room is not Room room || cam.IsRoomBlacklisted(room.abstractRoom)
+            || !cam.Is_Camera_Scroll_Enabled()
+            || cam.followAbstractCreature is not AbstractCreature crit || crit.Room != room.abstractRoom || crit.realizedCreature == null)
+        {
+            return new Vector2(-1, -1);
+        }
+
         var fields = cam.GetFields();
         return PlayerPosToScreenPos(cam, fields.on_screen_position);
     }
